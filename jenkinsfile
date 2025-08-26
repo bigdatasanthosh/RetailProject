@@ -2,6 +2,17 @@ pipeline {
     agent any
 
     stages {
+
+        stage('Setup Virtual Environment') {
+            steps {
+                sh '''
+                    python3 -m venv venv
+                    source venv/bin/activate
+                    python --version
+                '''
+            }
+        }
+
         stage('Build') {
             steps {
                 echo "build completed successfully"
@@ -27,4 +38,3 @@ pipeline {
         }
     }
 }
-
